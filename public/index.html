@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Image2 Local Tool</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="history-sidebar" aria-label="Recent generated images">
+        <div class="history-head">
+          <div>
+            <h2>历史图片</h2>
+            <p id="historyStatus">读取最近记录中...</p>
+          </div>
+          <button class="icon-button" id="refreshHistoryButton" type="button" title="刷新历史">↻</button>
+        </div>
+        <div class="history-list" id="historyList"></div>
+      </aside>
+
+      <section class="workspace" aria-label="Image generation workspace">
+        <div class="panel controls-panel">
+          <header class="topbar">
+            <div>
+              <h1>Image2 Local Tool</h1>
+              <p id="configStatus">检查本地配置中...</p>
+            </div>
+            <button class="secondary-button" id="clearButton" type="button">清空</button>
+          </header>
+
+          <form id="imageForm">
+            <fieldset class="segmented" aria-label="Mode">
+              <label>
+                <input type="radio" name="mode" value="generate" checked>
+                <span>文生图</span>
+              </label>
+              <label>
+                <input type="radio" name="mode" value="edit">
+                <span>图生图</span>
+              </label>
+            </fieldset>
+
+            <label class="field-block">
+              <span>提示词</span>
+              <textarea id="prompt" name="prompt" rows="8" placeholder="写出画面主体、风格、镜头、光线、比例或尺寸要求"></textarea>
+            </label>
+
+            <div class="upload-area" id="uploadArea" hidden>
+              <label class="file-target">
+                <input id="images" name="images" type="file" accept="image/png,image/jpeg,image/webp" multiple>
+                <span>选择参考图</span>
+              </label>
+              <div class="file-list" id="fileList"></div>
+            </div>
+
+            <div class="settings-grid">
+              <label>
+                <span>尺寸</span>
+                <select id="sizePreset" name="sizePreset">
+                  <option value="2048x2048">2K 1:1</option>
+                  <option value="2048x1152">2K 16:9</option>
+                  <option value="1152x2048">2K 9:16</option>
+                  <option value="2048x1536">2K 4:3</option>
+                  <option value="1536x2048">2K 3:4</option>
+                  <option value="1024x1024">1024 1:1</option>
+                  <option value="1536x1024">1536 3:2</option>
+                  <option value="1024x1536">1536 2:3</option>
+                  <option value="3840x2160">4K 16:9</option>
+                  <option value="auto">提示词决定</option>
+                  <option value="custom">自定义</option>
+                </select>
+              </label>
+
+              <label id="customSizeWrap" hidden>
+                <span>自定义</span>
+                <input id="customSize" name="customSize" type="text" inputmode="text" placeholder="2048x2048">
+              </label>
+
+              <label>
+                <span>质量</span>
+                <select id="quality" name="quality">
+                  <option value="high">high</option>
+                  <option value="medium">medium</option>
+                  <option value="low">low</option>
+                  <option value="auto">auto</option>
+                </select>
+              </label>
+
+              <label>
+                <span>格式</span>
+                <select id="outputFormat" name="outputFormat">
+                  <option value="png">png</option>
+                  <option value="jpeg">jpeg</option>
+                  <option value="webp">webp</option>
+                </select>
+              </label>
+
+              <label>
+                <span>数量</span>
+                <input id="count" name="count" type="number" min="1" max="10" value="1">
+              </label>
+
+              <label id="compressionWrap" hidden>
+                <span>压缩</span>
+                <input id="compression" name="compression" type="number" min="0" max="100" value="90">
+              </label>
+            </div>
+
+            <button class="primary-button" id="submitButton" type="submit">生成图片</button>
+          </form>
+        </div>
+
+        <div class="panel output-panel">
+          <div class="result-toolbar">
+            <div>
+              <h2>输出</h2>
+              <p id="runStatus">等待生成</p>
+            </div>
+          </div>
+          <div class="result-grid" id="resultGrid">
+            <div class="empty-state">生成结果会显示在这里</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
