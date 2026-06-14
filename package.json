@@ -1,12 +1,16 @@
 {
   "name": "image2-local-tool",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "node server.js",
-    "dev:proxy": "NODE_USE_ENV_PROXY=1 HTTPS_PROXY=http://127.0.0.1:7892 HTTP_PROXY=http://127.0.0.1:7892 node server.js",
-    "start": "node server.js"
+    "dev:proxy": "NODE_USE_ENV_PROXY=1 HTTPS_PROXY=http://127.0.0.1:7890 HTTP_PROXY=http://127.0.0.1:7890 node server.js",
+    "start": "node server.js",
+    "ppt:setup": "./scripts/setup-ppt-runtime.sh",
+    "service:install": "./scripts/install-macos-service.sh",
+    "service:restart": "./scripts/restart-macos-service.sh",
+    "service:uninstall": "./scripts/uninstall-macos-service.sh"
   },
   "engines": {
     "node": ">=20"

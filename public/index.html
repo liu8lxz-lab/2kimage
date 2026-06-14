@@ -7,7 +7,22 @@
     <link rel="stylesheet" href="/styles.css">
   </head>
   <body>
-    <main class="app-shell">
+    <section class="auth-screen" id="authScreen" hidden>
+      <form class="auth-panel" id="loginForm">
+        <div>
+          <h1>Image2 Local Tool</h1>
+          <p id="loginIntro">请输入访问码后继续</p>
+        </div>
+        <label class="field-block">
+          <span>访问码</span>
+          <input id="accessCode" name="accessCode" type="password" autocomplete="current-password" placeholder="输入共享访问码">
+        </label>
+        <button class="primary-button" id="loginButton" type="submit">进入工具</button>
+        <p id="loginStatus"></p>
+      </form>
+    </section>
+
+    <main class="app-shell" id="appShell" hidden>
       <aside class="history-sidebar" aria-label="Recent generated images">
         <div class="history-head">
           <div>
@@ -21,6 +36,12 @@
 
       <section class="workspace" aria-label="Image generation workspace">
         <div class="panel controls-panel">
+          <div class="tool-tabs" aria-label="工具切换">
+            <button class="tool-tab active" id="imageToolTab" type="button" data-tool="image">图片生成</button>
+            <button class="tool-tab" id="pptToolTab" type="button" data-tool="ppt">图片转 PPT</button>
+            <button class="tool-tab" id="diagramToolTab" type="button" data-tool="diagram">科研图生成</button>
+          </div>
+
           <header class="topbar">
             <div>
               <h1>Image2 Local Tool</h1>
@@ -109,17 +130,130 @@
 
             <button class="primary-button" id="submitButton" type="submit">生成图片</button>
           </form>
+
+          <form id="pptForm" hidden>
+            <label class="field-block">
+              <span>任务标题</span>
+              <input id="pptTitle" name="title" type="text" maxlength="120" placeholder="例如：EVA1B 机制图复刻">
+            </label>
+
+            <label class="field-block">
+              <span>复刻备注</span>
+              <textarea id="pptNotes" name="notes" rows="6" placeholder="可写保真要求、字体偏好、是否重点保留某些标签。留空则按默认图片转可编辑 PPT 流程处理。"></textarea>
+            </label>
+
+            <div class="upload-area">
+              <label class="file-target">
+                <input id="pptImage" name="image" type="file" accept="image/png,image/jpeg,image/webp">
+                <span>选择要复刻的图片</span>
+              </label>
+              <div class="file-list" id="pptFileList"></div>
+            </div>
+
+            <button class="primary-button" id="pptSubmitButton" type="submit">提交到待审核队列</button>
+          </form>
+
+          <form id="diagramForm" hidden>
+            <label class="field-block">
+              <span>任务标题</span>
+              <input id="diagramTitle" name="title" type="text" maxlength="120" placeholder="例如：EVA1B 免疫抑制科学假说图">
+            </label>
+
+            <label class="field-block">
+              <span>图类型</span>
+              <select id="diagramType" name="diagramType">
+                <option value="scientific-hypothesis">科学假说图</option>
+                <option value="technical-roadmap">技术路线图</option>
+              </select>
+            </label>
+
+            <label class="field-block">
+              <span>渲染路径</span>
+              <select id="diagramRenderMode" name="renderMode">
+                <option value="image_gen">Codex image_gen</option>
+                <option value="api">OpenAI Images API</option>
+              </select>
+            </label>
+
+            <label class="field-block">
+              <span>研究内容</span>
+              <textarea id="diagramContent" name="content" rows="12" placeholder="粘贴科学假说、研究背景、实验路线或较长的研究内容。"></textarea>
+            </label>
+
+            <label class="field-block">
+              <span>补充备注</span>
+              <textarea id="diagramNotes" name="notes" rows="5" placeholder="可写必须保留的标签、期望风格、禁止误读的因果关系。留空则按默认科研图流程处理。"></textarea>
+            </label>
+
+            <div class="settings-note" id="diagramImagegenSettings">使用 image_gen 默认尺寸和清晰度，不传 API key、尺寸或 quality。</div>
+
+            <div class="settings-grid" id="diagramApiSettings" hidden>
+              <label>
+                <span>API 尺寸</span>
+                <select id="diagramApiSize" name="diagramSize">
+                  <option value="2048x1152">2048x1152 · 16:9</option>
+                  <option value="2048x2048">2048x2048 · 1:1</option>
+                  <option value="1152x2048">1152x2048 · 9:16</option>
+                  <option value="2048x1536">2048x1536 · 4:3</option>
+                  <option value="1536x2048">1536x2048 · 3:4</option>
+                  <option value="1536x1024">1536x1024 · 3:2</option>
+                  <option value="1024x1536">1024x1536 · 2:3</option>
+                  <option value="3840x2160">3840x2160 · 4K 16:9</option>
+                  <option value="auto">提示词决定</option>
+                </select>
+              </label>
+              <label>
+                <span>API 质量</span>
+                <select id="diagramApiQuality" name="diagramQuality">
+                  <option value="high">high</option>
+                  <option value="medium">medium</option>
+                  <option value="low">low</option>
+                  <option value="auto">auto</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="settings-grid">
+              <label>
+                <span>变体</span>
+                <input type="text" value="3 张串行生成" disabled>
+              </label>
+              <label>
+                <span>标注</span>
+                <input type="text" value="完整标注" disabled>
+              </label>
+              <label>
+                <span>语言</span>
+                <input type="text" value="中文审核 · 英文生图 prompt" disabled>
+              </label>
+            </div>
+
+            <button class="primary-button" id="diagramSubmitButton" type="submit">提交科研图任务</button>
+          </form>
         </div>
 
         <div class="panel output-panel">
           <div class="result-toolbar">
             <div>
-              <h2>输出</h2>
+              <h2 id="outputTitle">输出</h2>
               <p id="runStatus">等待生成</p>
             </div>
+            <button class="secondary-button" id="refreshPptJobsButton" type="button" hidden>刷新任务</button>
           </div>
           <div class="result-grid" id="resultGrid">
             <div class="empty-state">生成结果会显示在这里</div>
+          </div>
+          <div class="ppt-job-list" id="pptJobList" hidden>
+            <div class="empty-state">图片转 PPT 任务会显示在这里</div>
+          </div>
+          <div class="ppt-detail-view" id="pptDetailView" hidden>
+            <div class="empty-state">任务详情会显示在这里</div>
+          </div>
+          <div class="diagram-job-list" id="diagramJobList" hidden>
+            <div class="empty-state">科研图任务会显示在这里</div>
+          </div>
+          <div class="diagram-detail-view" id="diagramDetailView" hidden>
+            <div class="empty-state">科研图详情会显示在这里</div>
           </div>
         </div>
       </section>

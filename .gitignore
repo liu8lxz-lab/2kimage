@@ -1,4 +1,12 @@
 .env
 outputs/
+ppt-jobs/
+diagram-jobs/
+logs/
 .DS_Store
 node_modules/
+.ppt-runtime/
+.agents/
+storage/
+editable-replica-eva1b-mtc/
+skills-lock.json
